@@ -1,0 +1,170 @@
+/* ---------- Auth pages (signup / login) ---------- */
+.elsok-auth-section {
+  padding: 96px 0;
+  scroll-margin-top: 96px;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(244, 98, 58, 0.08), transparent 32%),
+    linear-gradient(180deg, #f7f5f2 0%, #ffffff 100%);
+}
+
+.elsok-auth-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.elsok-auth-head .elsok-eyebrow {
+  margin-bottom: 10px;
+}
+
+.elsok-auth-head .elsok-title {
+  margin-bottom: 12px;
+}
+
+.elsok-auth-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 5vw, 48px);
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid rgba(16, 28, 48, 0.08);
+  box-shadow: 0 24px 60px rgba(16, 28, 48, 0.14);
+}
+
+.elsok-auth-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #f4623a, #ffb59d);
+}
+
+.elsok-auth-form .form-group {
+  margin-bottom: 18px;
+  text-align: right;
+}
+
+.elsok-auth-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--elsok-dark, #0a1220);
+  font-family: "Tajawal", "Lemonada", sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.elsok-auth-form .form-control {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #d9dee7;
+  border-radius: 14px;
+  background: #fbfbfd;
+  color: var(--elsok-dark, #0a1220);
+  font-size: 1rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.elsok-auth-form .form-control:focus {
+  border-color: #f4623a;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(244, 98, 58, 0.14);
+  outline: none;
+}
+
+.elsok-auth-form select.form-control {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  height: auto;
+  padding-block: 7px;
+  line-height: 1.4;
+  padding-inline-end: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 16px center;
+  cursor: pointer;
+}
+
+.elsok-auth-form select.form-control:focus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f4623a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.elsok-auth-form .form-text.text-danger {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.elsok-auth-form .btn.btn-primary {
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f4623a 0%, #d84e28 100%);
+  color: #fff;
+  font-family: "Tajawal", sans-serif;
+  font-size: 1rem !important;
+  font-weight: 800;
+  box-shadow: 0 12px 26px rgba(244, 98, 58, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.elsok-auth-form .btn.btn-primary:hover,
+.elsok-auth-form .btn.btn-primary:focus {
+  background: linear-gradient(135deg, #d84e28 0%, #b93f1d 100%);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(244, 98, 58, 0.34);
+}
+
+.elsok-auth-switch {
+  margin: 20px 0 0;
+  text-align: center;
+  color: var(--elsok-muted, #6b7280);
+  font-size: 0.98rem;
+}
+
+.elsok-auth-switch a {
+  color: var(--elsok-primary, #f4623a);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.elsok-auth-switch a:hover,
+.elsok-auth-switch a:focus {
+  color: var(--elsok-primary-dark, #d84e28);
+  text-decoration: underline;
+}
+
+.elsok-auth-note {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid #ffd9c7;
+  border-radius: 14px;
+  background: #fff4ec;
+  color: #5f4632;
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.elsok-auth-note i {
+  color: #f4623a;
+  margin-inline-end: 6px;
+}
+
+.elsok-auth-note p {
+  margin: 0;
+}
+
+@media (max-width: 575.98px) {
+  .elsok-auth-section {
+    padding: 72px 0;
+  }
+
+  .elsok-auth-card {
+    padding: 26px 20px;
+    border-radius: 18px;
+  }
+}

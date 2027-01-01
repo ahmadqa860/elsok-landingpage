@@ -1,20 +1,19 @@
 import React from "react";
-import Loader  from 'react-loader-spinner';
+import Loader from 'react-loader-spinner';
 import "react-loader-spinner/dist/loader/css/react-spinner-loader.css";
-import PageHeader from "./pageHeader";
 
 const LoadingPage = () => {
   return (
-    <React.Fragment>
-      <PageHeader titleText="جاري التحميل" />
+    <div className="elsok-loading">
       <Loader
-          type="Oval"
-          color="#d78520"
-          height={150}
-          width={150}
-          timeout={0} 
-        />
-    </React.Fragment>
+        type="TailSpin"
+        color="#f4623a"
+        height={56}
+        width={56}
+        timeout={0}
+      />
+      <p className="elsok-loading-text">جاري التحميل</p>
+    </div>
   );
 };
 

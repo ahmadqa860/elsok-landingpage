@@ -1,0 +1,534 @@
+/* ============================================================
+   السوق (Elsok) — Landing page styles
+   Arabic RTL real-estate landing. Loads after theme styles.css.
+   ============================================================ */
+
+:root {
+  --elsok-primary: #f4623a;
+  --elsok-primary-dark: #d84e28;
+  --elsok-dark: #0a1220;
+  --elsok-dark-2: #101c30;
+  --elsok-light: #f7f5f2;
+  --elsok-text: #2b2f36;
+  --elsok-muted: #6b7280;
+  --elsok-radius: 14px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: "Tajawal", "Merriweather Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Tahoma, sans-serif;
+  color: var(--elsok-text);
+  background: #fff;
+}
+
+h1, h2, h3, h4, h5, h6,
+.elsok-title, .elsok-hero h1 {
+  font-family: "Tajawal", "Lemonada", sans-serif;
+  font-weight: 800;
+  color: var(--elsok-dark);
+}
+
+/* ---------- RTL fixes ---------- */
+[dir="rtl"] .navbar-nav.ml-auto {
+  margin-right: auto !important;
+  margin-left: 0 !important;
+}
+
+[dir="rtl"] .footer-copyright,
+[dir="rtl"] .page-footer .text-md-left {
+  text-align: right;
+}
+
+/* ---------- Buttons ---------- */
+.elsok-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border-radius: 999px;
+  font-family: "Tajawal", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+}
+
+.elsok-btn:hover,
+.elsok-btn:focus {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.elsok-btn:focus-visible,
+.elsok-cat-box:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffd9c7;
+  outline-offset: 2px;
+}
+
+.elsok-btn-primary {
+  background: var(--elsok-primary);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(244, 98, 58, 0.35);
+}
+
+.elsok-btn-primary:hover,
+.elsok-btn-primary:focus {
+  background: var(--elsok-primary-dark);
+  color: #fff;
+}
+
+.elsok-btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.elsok-btn-ghost:hover,
+.elsok-btn-ghost:focus {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+/* ---------- Hero ---------- */
+.elsok-hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  background-color: var(--elsok-dark);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #fff;
+  padding: 130px 0 80px;
+  text-align: center;
+}
+
+.elsok-hero-content {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.elsok-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffd9c7;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 8px 18px;
+  border-radius: 999px;
+  margin-bottom: 26px;
+  backdrop-filter: blur(4px);
+}
+
+.elsok-hero h1 {
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.25;
+  margin-bottom: 22px;
+}
+
+.elsok-hero-accent {
+  color: #ffb59d;
+}
+
+.elsok-hero-sub {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 640px;
+  margin: 0 auto 34px;
+  line-height: 1.9;
+}
+
+.elsok-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+.elsok-hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+  list-style: none;
+  padding: 0;
+  margin: 38px 0 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.elsok-hero-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.elsok-hero-trust i {
+  color: #ffb59d;
+}
+
+/* ---------- Sections ---------- */
+.elsok-section-light {
+  background: var(--elsok-light);
+}
+
+.elsok-section-dark {
+  background: var(--elsok-dark-2);
+  color: #fff;
+}
+
+.elsok-section-dark .elsok-title-light {
+  color: #fff;
+}
+
+.elsok-section-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.elsok-eyebrow {
+  display: inline-block;
+  color: var(--elsok-primary);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.elsok-eyebrow-light {
+  color: #ffb59d;
+}
+
+.elsok-title {
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  margin-bottom: 0;
+}
+
+.elsok-subtitle {
+  color: var(--elsok-muted);
+  font-size: 1.05rem;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.elsok-section-dark .elsok-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- Steps ---------- */
+.elsok-step {
+  position: relative;
+  background: #fff;
+  border-radius: var(--elsok-radius);
+  padding: 38px 26px 30px;
+  height: 100%;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(16, 28, 48, 0.08);
+  border: 1px solid rgba(16, 28, 48, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.elsok-step:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 34px rgba(16, 28, 48, 0.14);
+}
+
+.elsok-step-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: rgba(244, 98, 58, 0.12);
+  color: var(--elsok-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.elsok-step-num {
+  position: absolute;
+  top: 16px;
+  inset-inline-start: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--elsok-primary);
+  color: #fff;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.elsok-step-title {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.elsok-step-text {
+  color: var(--elsok-muted);
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* ---------- Benefits ---------- */
+.elsok-benefit {
+  padding: 20px 12px;
+}
+
+.elsok-benefit-icon {
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 18px;
+  border-radius: 18px;
+  background: rgba(244, 98, 58, 0.14);
+  color: #ffb59d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.elsok-benefit-title {
+  color: #fff;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.elsok-benefit-text {
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+  line-height: 1.8;
+  font-size: 0.98rem;
+}
+
+/* ---------- Category boxes ---------- */
+.elsok-cat-box {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 100%;
+}
+
+.elsok-cat-box img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.elsok-cat-box:hover img,
+.elsok-cat-box:focus-within img {
+  transform: scale(1.06);
+}
+
+.elsok-cat-box .portfolio-box-caption {
+  background: linear-gradient(
+    to top,
+    rgba(10, 18, 32, 0.85) 0%,
+    rgba(10, 18, 32, 0.35) 60%,
+    transparent 100%
+  );
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 22px;
+  opacity: 1;
+}
+
+.elsok-cat-box .portfolio-box-caption .project-category,
+.elsok-cat-box .portfolio-box-caption .project-name {
+  text-transform: none;
+  font-family: "Tajawal", sans-serif;
+  text-align: right;
+}
+
+.elsok-cat-name {
+  font-size: 1.5rem !important;
+  font-weight: 800;
+}
+
+.elsok-cat-desc {
+  font-size: 1rem !important;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.elsok-cat-note {
+  color: var(--elsok-muted);
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+}
+
+/* ---------- CTA band ---------- */
+.elsok-cta {
+  position: relative;
+  background-color: var(--elsok-dark);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #fff;
+  padding: 90px 0;
+  text-align: center;
+}
+
+.elsok-cta-title {
+  color: #fff;
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+  margin-bottom: 18px;
+}
+
+.elsok-cta-text {
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 620px;
+  margin: 0 auto 32px;
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.elsok-cta-contact {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 34px;
+  font-size: 1rem;
+}
+
+.elsok-cta-contact span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.elsok-cta-contact a {
+  color: #ffd9c7;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.elsok-cta-contact a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ---------- Auth notice ---------- */
+.elsok-auth-notice {
+  background: linear-gradient(135deg, #fff4ec, #ffe9dd);
+  border-bottom: 1px solid #ffd9c7;
+  color: var(--elsok-dark);
+  font-weight: 500;
+  padding: 16px 0;
+  font-size: 1rem;
+}
+
+.elsok-auth-notice i {
+  color: var(--elsok-primary);
+  margin-left: 6px;
+}
+
+/* ---------- Navbar CTA ---------- */
+.elsok-nav-cta {
+  color: var(--elsok-primary) !important;
+  font-weight: 700;
+}
+
+#mainNav .elsok-nav-cta:hover {
+  color: var(--elsok-primary-dark) !important;
+}
+
+/* ---------- Footer ---------- */
+.elsok-footer-link {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.elsok-footer-link:hover {
+  color: #ffb59d;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .elsok-hero {
+    min-height: auto;
+    padding: 120px 0 70px;
+  }
+
+  .elsok-hero-actions .elsok-btn {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .elsok-cat-box img {
+    height: 260px;
+  }
+}
+
+@media (max-width: 575px) {
+  .elsok-hero-trust {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .elsok-step-num {
+    position: static;
+    margin: 0 auto 12px;
+  }
+
+  .elsok-cta {
+    padding: 64px 0;
+  }
+}
+
+
+/* ---------- Loading spinner ---------- */
+.elsok-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px 0 32px;
+}
+
+.elsok-loading-text {
+  margin: 0;
+  font-family: "Tajawal", "Lemonada", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--elsok-dark, #0a1220);
+}
+
+.elsok-loading-text::after {
+  content: "";
+  display: inline-block;
+  width: 1.4em;
+  text-align: start;
+  animation: elsok-loading-dots 1.4s steps(4, end) infinite;
+}
+
+@keyframes elsok-loading-dots {
+  0%   { content: ""; }
+  25%  { content: "."; }
+  50%  { content: ".."; }
+  75%  { content: "..."; }
+}

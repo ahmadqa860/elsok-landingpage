@@ -1,62 +1,133 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import Logo from "../../img/logo/ElsokLogo.svg";
+import { frontendUrl } from "../../config.json";
 import "../css/footer.css";
 
 const Footer = () => {
+  const scrollToTop = (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <React.Fragment>
-      
-    <footer className="page-footer font-small stylish-color-dark page-section footerBgColor pd-70-bot-top">
-      <div className="container text-center text-md-left">
-        <div className="row">
-          <div className="col-md-4 mx-auto">
-            <h5 className="font-weight-bold text-uppercase mt-3 mb-4 middleSection-Standardfont">
-              عزيزي المستخدم
-            </h5>
-            <h6 className="middleSection-Standardfont">
-            قم بتسجيل الدخول إلى موقعنا,حتى تتيح لنفسك العديد من خدمات الإعلان والتسويق الإلكتروني لمحتوى متخصص بالخدمات ومختلف المجالات التي تتعلّق بالبحث عن وظائف وبيع وشراء السلع والمنتجات الكافة بالتواصل المباشر مع الفئات المستهدفة عن طريق رسائل الدردشة والاتصال الهاتفي .
-            </h6>
+    <footer className="elsok-footer page-footer font-small stylish-color-dark">
+      <div className="container">
+        <div className="elsok-footer-main row">
+          <div className="col-lg-5 col-md-6 elsok-footer-col">
+            <a
+              href="#page-top"
+              onClick={scrollToTop}
+              className="elsok-footer-brand"
+              aria-label="السوق - الرئيسية"
+            >
+              <span className="elsok-footer-brand-mark">
+                <img src={Logo} alt="السوق" />
+              </span>
+              <span className="elsok-footer-brand-name">السوق</span>
+            </a>
+            <p className="elsok-footer-text">
+              «السوق» منصة إعلانات عقارية عربية — انشر إعلانك مجاناً أو تصفح
+              شقق، فلل، أراضي، محلات ومكاتب للبيع والإيجار في كل المدن.
+              تواصل مباشر مع المعلن بدون وسيط.
+            </p>
+            <div className="elsok-footer-social">
+              <a
+                href="https://www.facebook.com/Elsok-105165524642234"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="elsok-footer-social-link"
+                aria-label="صفحة فيسبوك"
+              >
+                <i className="fab fa-facebook-f" aria-hidden="true"></i>
+              </a>
+              <a
+                href="mailto:elsok.group@gmail.com"
+                className="elsok-footer-social-link"
+                aria-label="البريد الإلكتروني"
+              >
+                <i className="fas fa-envelope" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
 
-          <hr className="clearfix w-100 d-md-none" />
-
-          <div className="col-md-4 mx-auto">
-            <h5 className="font-weight-bold text-uppercase mt-3 mb-4 middleSection-Standardfont">
-            طموحاتنا المستقبلية 
-            </h5>
-            <h6 className="middleSection-Standardfont"> 
-            في موقعنا يمكنك إدارة حانوتك الخاصة بك ، كما يمكنك مشاركة موقعك الإلكتروني مع الآخرين ، وفتح حساب جديد كعمل تجاري والبدء ، يمكنك إضافة وتحرير وإرسال بطاقاتك للمستخدمين الآخرين مما يفتح لك مجال للبيع اكبر
-            </h6>
+          <div className="col-lg-3 col-md-6 elsok-footer-col">
+            <h5 className="elsok-footer-title">روابط سريعة</h5>
+            <ul className="elsok-footer-links list-unstyled">
+              <li>
+                <a className="elsok-footer-link" href="#entry">
+                  <i className="fas fa-info-circle" aria-hidden="true"></i>
+                  كيف يعمل السوق
+                </a>
+              </li>
+              <li>
+                <a className="elsok-footer-link" href="#services">
+                  <i className="fas fa-star" aria-hidden="true"></i> مميزاتنا
+                </a>
+              </li>
+              <li>
+                <a className="elsok-footer-link" href="#categories">
+                  <i className="fas fa-th-large" aria-hidden="true"></i> تصفح
+                  التصنيفات
+                </a>
+              </li>
+              <li>
+                <a className="elsok-footer-link" href={`${frontendUrl}/real-estate`}>
+                  <i className="fas fa-search" aria-hidden="true"></i> تصفح
+                  الإعلانات
+                </a>
+              </li>
+            </ul>
           </div>
 
-          <hr className="clearfix w-100 d-md-none" />
+          <div className="col-lg-4 col-md-6 elsok-footer-col">
+            <h5 className="elsok-footer-title">تواصل معنا</h5>
+            <ul className="elsok-footer-links list-unstyled">
+              <li>
+                <a
+                  href="mailto:elsok.group@gmail.com"
+                  className="elsok-footer-link"
+                  dir="ltr"
+                >
+                  <i className="fas fa-envelope" aria-hidden="true"></i>
+                  elsok.group@gmail.com
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.facebook.com/Elsok-105165524642234"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="elsok-footer-link"
+                >
+                  <i className="fab fa-facebook-f" aria-hidden="true"></i>
+                  صفحة فيسبوك
+                </a>
+              </li>
+              <li>
+                <a className="elsok-footer-link" href="#contact">
+                  <i className="fas fa-headset" aria-hidden="true"></i> مركز
+                  المساعدة
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="elsok-footer-bottom">
+          <div className="elsok-footer-copy footer-copyright">
+            © {new Date().getFullYear()} السوق — جميع الحقوق محفوظة
+          </div>
+          <a
+            href="#page-top"
+            onClick={scrollToTop}
+            className="elsok-footer-top"
+          >
+            <i className="fas fa-arrow-up" aria-hidden="true"></i>
+            <span>العودة للأعلى</span>
+          </a>
         </div>
       </div>
-
-      <hr />
-      
-      <ul className="list-unstyled list-inline text-center">
-        <li className="list-inline-item">
-          <a href="https://www.facebook.com/Elsok-105165524642234" className="btn-floating btn-fb mx-1">
-                <i className="fab fa-facebook-f"></i>
-           يمكنك التواصل معنا في صفحتنا على الفيسبوك او البريد الالكتروني 
-        </a>
-     </li>
-      </ul>
-
-      <div className="footer-copyright text-center py-3 middleSection-Standardfont" >جميع الحقوق محفوظة لموقع السوق © 2021 </div>
-      <ul className="list-unstyled list-inline text-center">
-        <li className="list-inline-item">
-          <a href= "mailto:elsok.group@gmail.com" className="btn-floating btn-fb mx-1">
-               elsok.group@gmail.com          
-
-
-          <i className="fas fa-envelope-open"></i>
-        </a>
-        </li>
-      </ul>
     </footer>
-    </React.Fragment>
   );
 };
 

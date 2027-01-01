@@ -10,7 +10,8 @@ export const ProtectedRoute = ({ component: Component, ...rest }) => {
         if (hasToken()) {
           return <Component {...props} />;
         } else {
-          return <Redirect to="/" />;
+          const next = encodeURIComponent(rest.path || "/");
+          return <Redirect to={{ pathname: "/", search: `?next=${next}` }} />;
         }
       }}
     />

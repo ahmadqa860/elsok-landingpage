@@ -1,12 +1,12 @@
 import React from "react";
 import Joi from "joi-browser";
 import userService from "../../services/userService";
-import {apiUrl} from "../../config.json";
+import {apiUrl, frontendUrl} from "../../config.json";
 import http from "../../services/httpService";
 
 import Form from "../common/form";
-import PageHeader from "../utils/pageHeader";
 import LoadingPage from "../utils/loadingPage";
+import "../css/auth.css";
 
 
 class AddUser extends Form {
@@ -22,6 +22,21 @@ class AddUser extends Form {
   async componentDidMount(){
     const {data}  = await http.get(`${apiUrl}/cities`);
     this.setState({cities:data});
+
+    const scrollToSection = () => {
+      const section = document.getElementById("addUser");
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    if (document.readyState === "complete") {
+      setTimeout(scrollToSection, 300);
+    } else {
+      window.addEventListener("load", () => setTimeout(scrollToSection, 300), {
+        once: true,
+      });
+    }
   }
 
   schema = {
@@ -35,7 +50,7 @@ class AddUser extends Form {
         message: 'عليك ادخال الأسم',
       };
     }),
-    mobile: Joi.number().required().label("الهاتف").error(() => {
+    mobile: Joi.string().required().regex(/^[0-9+\-\s()]+$/).label("الهاتف").error(() => {
       return {
         message: 'أدخل رقم الهاتف مكون من ارقام',
       };
@@ -47,30 +62,31 @@ class AddUser extends Form {
     }),
   };
 
-  handleSelect = (event) => {
-    const {data} = this.state;
-    data.city_id = event.target.value;
-    console.log(data);
-    this.setState({ data });
-  };
-
   doSubmit = async () => {
     try {
       let { loading } = this.state;
       const { data } = this.state;
       const { userType } = this.state;
-      console.log(data);
+      data.mobile = (data.mobile || "").replace(/\D/g, "");
       loading = true;
       this.setState({loading});
       await userService.registerUser(data, userType);
-      this.props.history.replace("/add-product")
+      window.location.href = `${frontendUrl}/add-real-estate-ad`;
       
     }catch (ex) {
-      const { data } = ex.response;
-      const errors = data.errors;
+      this.setState({ loading: false });
+      const resp = ex.response && ex.response.data;
+      const errors = (resp && resp.errors) || {};
       const err = {};
       for (const error in errors) {
         err[error] = errors[error][0];
+      }
+      if (!Object.keys(err).length) {
+        const serverMsg = resp && resp.message;
+        err.form =
+          serverMsg && !/SQLSTATE|exception|trace/i.test(serverMsg)
+            ? serverMsg
+            : "حدث خطأ أثناء حفظ البيانات — حاول مرة أخرى";
       }
       this.setState({ errors: err });
 
@@ -78,53 +94,73 @@ class AddUser extends Form {
   };
 
   render() {
-    const {loading} = this.state;
-    const {cities} = this.state;
+    const {loading, cities, errors} = this.state;
     return (
 
-      <section id="addUser">
-                <div className="wrapper rounded">
-                    <div className="Lcontainer">
-                    <PageHeader titleText="أدخل معلوماتك الخاصة" />
-                    {!loading && (
-                      <form method="POST" className="Lform" onSubmit={this.handleSubmit} autoComplete="off">
-                        {this.renderInput("name", "الأسم الكامل")}
-                        {this.renderInput("mobile", "رقم الهاتف")}
-                        <div className="form-group">
-                          <label>أختار البلد</label>
-                          <select
-                            name="categorie_id"
-                            id="categorie_id"
-                            className="custom-select"
-                            onChange={this.handleSelect}
-                          >
-                            <option defaultValue="">أختار التصنيف</option> 
-                              {cities.map((city)=>(
-                                <option key={city.id} value={city._id}>{city.arb_name}</option> 
-                              ))} 
-                          </select>
-                        </div>
-                        {this.renderInput("address", "العنوان")}
-                        {this.renderButton("أكمل")}
-                      </form>
-                    )}
+      <section id="addUser" className="elsok-auth-section">
+        <div className="container">
+          <div className="elsok-auth-head">
+            <span className="elsok-eyebrow">خطوة أخيرة</span>
+            <h2 className="elsok-title">أدخل معلوماتك الخاصة</h2>
+            <p className="elsok-subtitle">
+              أكمل بياناتك الشخصية لإتمام إنشاء حسابك ونشر إعلانك.
+            </p>
+          </div>
 
-                    {loading && (<LoadingPage/>)}
-                      <ul className="bg-bubbles">
-                                  <li></li>
-                                  <li></li>
-                                  <li></li>
-                                  <li></li>
-                                  <li></li>
-                                  <li></li>
-                                  <li></li>
-                                  <li></li>
-                                  <li></li>
-                                  <li></li>
-                        </ul>
+          <div className="row justify-content-center">
+            <div className="col-lg-6 col-md-8">
+              <div className="elsok-auth-card">
+                {!loading && (
+                  <form
+                    className="elsok-auth-form"
+                    onSubmit={this.handleSubmit}
+                    autoComplete="off"
+                    method="POST"
+                  >
+                    {this.renderInput("name", "الأسم الكامل:")}
+                    {this.renderInput("mobile", "رقم الهاتف:")}
+                    <div className="form-group">
+                      <label htmlFor="city_id">أختار البلد:</label>
+                      <select
+                        name="city_id"
+                        id="city_id"
+                        className="form-control"
+                        defaultValue=""
+                        onChange={this.handleChange}
+                      >
+                        <option value="">أختار التصنيف</option> 
+                          {cities.map((city)=>(
+                            <option key={city._id} value={city._id}>{city.arb_name}</option> 
+                          ))} 
+                      </select>
+                      {errors.city_id && (
+                        <div className="form-text text-danger">{errors.city_id}</div>
+                      )}
                     </div>
-                </div>
-            </section>
+                    {this.renderInput("address", "العنوان:")}
+                    {errors.form && (
+                      <p className="form-text text-danger" style={{ textAlign: "center" }}>
+                        {errors.form}
+                      </p>
+                    )}
+                    {this.renderButton("أكمل")}
+
+                    <div className="elsok-auth-note">
+                      <p>
+                        <i className="fas fa-info-circle" aria-hidden="true"></i>
+                        <strong>ملاحظة هامة!</strong> بعد إكمال بياناتك ستنتقل مباشرة
+                        لإضافة إعلانك العقاري.
+                      </p>
+                    </div>
+                  </form>
+                )}
+
+                {loading && (<LoadingPage/>)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     );
   }
 }

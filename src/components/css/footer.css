@@ -1,7 +1,3 @@
-.footerBgColor {
-  background: #db881c;
-}
-
 .form-group label {
   color: #d78520;
   font-size: 1.3rem;
@@ -35,5 +31,231 @@
   transform: translateY(85px);
 }
 .list-inline-item {
-  color:#1416bd;
+  color: #1416bd;
+}
+
+.footerBgColor {
+  background: linear-gradient(135deg, #0a1220 0%, #101c30 55%, #0a1220 100%);
+}
+
+/* ---------- Elsok footer ---------- */
+.elsok-footer {
+  position: relative;
+  overflow: hidden;
+  padding: 64px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  background:
+    radial-gradient(circle at 85% 0%, rgba(244, 98, 58, 0.16), transparent 32%),
+    radial-gradient(circle at 10% 100%, rgba(20, 22, 189, 0.18), transparent 30%),
+    linear-gradient(135deg, #0a1220 0%, #101c30 52%, #0a1220 100%);
+  box-shadow: inset 0 3px 0 rgba(244, 98, 58, 0.85);
+}
+
+.elsok-footer-main {
+  padding-bottom: 44px;
+}
+
+.elsok-footer-col {
+  margin-bottom: 30px;
+}
+
+.elsok-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  text-decoration: none;
+}
+
+.elsok-footer-brand-mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.elsok-footer-brand-mark img {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+.elsok-footer-brand-name {
+  color: #fff;
+  font-family: "Tajawal", "Lemonada", sans-serif;
+  font-weight: 800;
+  font-size: 1.45rem;
+}
+
+.elsok-footer-text {
+  max-width: 430px;
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.98rem;
+  line-height: 1.9;
+}
+
+.elsok-footer-social {
+  display: flex;
+  gap: 10px;
+}
+
+.elsok-footer-social-link {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.elsok-footer-social-link:hover,
+.elsok-footer-social-link:focus {
+  background: #f4623a;
+  border-color: transparent;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.elsok-footer-title {
+  position: relative;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  color: #fff;
+  font-family: "Tajawal", "Lemonada", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.elsok-footer-title::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f4623a, #ffb59d);
+}
+
+.elsok-footer-links li {
+  margin-bottom: 10px;
+}
+
+.elsok-footer .elsok-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.elsok-footer .elsok-footer-link i {
+  width: 16px;
+  color: #ffb59d;
+  text-align: center;
+  transition: transform 0.18s ease;
+}
+
+.elsok-footer .elsok-footer-link:hover,
+.elsok-footer .elsok-footer-link:focus {
+  color: #fff;
+}
+
+.elsok-footer .elsok-footer-link:hover i,
+.elsok-footer .elsok-footer-link:focus i {
+  transform: translateX(-3px);
+}
+
+[dir="rtl"] .elsok-footer .elsok-footer-link:hover i,
+[dir="rtl"] .elsok-footer .elsok-footer-link:focus i {
+  transform: translateX(3px);
+}
+
+.elsok-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 22px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.elsok-footer-copy {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.95rem;
+}
+
+.elsok-footer-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffb59d;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.elsok-footer-top:hover,
+.elsok-footer-top:focus {
+  color: #fff;
+}
+
+.elsok-footer-top i {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 991.98px) {
+  .elsok-footer {
+    padding-top: 54px;
+  }
+
+  .elsok-footer-main {
+    padding-bottom: 34px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .elsok-footer-col {
+    text-align: center;
+  }
+
+  .elsok-footer-brand {
+    justify-content: center;
+  }
+
+  .elsok-footer-text {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .elsok-footer-social {
+    justify-content: center;
+  }
+
+  .elsok-footer-title::after {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .elsok-footer-bottom {
+    justify-content: center;
+    text-align: center;
+  }
 }

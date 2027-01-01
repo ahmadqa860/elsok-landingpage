@@ -37,6 +37,23 @@ $('.wrapper').addClass('form-success');
     target: '#mainNav',
     offset: 75
   });
+
+// Close the mobile menu after tapping a navigation link.
+// Native listener: the navbar markup is rendered by React after this
+// module loads, and the bundled jQuery is a different instance than
+// window.jQuery, so a delegated native listener is the reliable path.
+document.addEventListener('click', function (event) {
+  const link = event.target.closest('.navbar-collapse .nav-link');
+  if (!link) return;
+  const menu = document.getElementById('navbarResponsive');
+  if (!menu || !menu.classList.contains('show')) return;
+  const $jq = window.jQuery;
+  if ($jq && typeof $jq.fn.collapse === 'function') {
+    $jq(menu).collapse('hide');
+  } else {
+    menu.classList.remove('show');
+  }
+});
     var navbarCollapse = function() {
         if($("#mainNav").offset()){
       if ($("#mainNav").offset().top > 100) {
